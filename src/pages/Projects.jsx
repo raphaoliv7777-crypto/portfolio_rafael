@@ -13,13 +13,22 @@ export default function Projects() {
         </div>
         <div>/*aqui vão ficar os cards carrosel*/ teste</div>
       </section>
-      <div className="p-4 flex-1">
-        <section className="flex flex-col">
-          <input className="border-4 border-blue-100" type="text" />
+      <div className="p-4 flex-1 flex flex-col gap-4">
+        <section className="flex flex-col gap-2">
+          <input
+            className="bg-gray-50 dark:bg-gray-800 border-1 border-gray-200 dark:border-gray-600 rounded-full px-4 py-1"
+            type="text"
+          />
           <div className="flex gap-4">
-            <button className="border-1 cursor-pointer">backend</button>
-            <button className="border-1 cursor-pointer">frontend</button>
-            <button className="border-1 cursor-pointer">sql</button>
+            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
+              backend
+            </button>
+            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
+              frontend
+            </button>
+            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
+              sql
+            </button>
           </div>
         </section>
         <section>
