@@ -1,9 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Sun, Moon, Home, Layers, User } from "lucide-react";
 import { Routes, Route, NavLink } from "react-router-dom";
 import Projects from "./pages/Projects";
 import Stacks from "./pages/Stacks";
 import About from "./pages/About";
+import bgLight from "./assets/background-light.jpg";
+import bgVideo from "./assets/movimento_suave_natural,_loop_3f9f66dd_1080p.mp4";
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
@@ -22,6 +24,22 @@ function App() {
     }
   }, [isDark]);
 
+  // --- Efeito Parallax do Background ---
+  const bgRef = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!bgRef.current) return;
+      const maxOffset = window.innerHeight * 0.12;
+      const offset = Math.min(window.scrollY * 0.15, maxOffset);
+      bgRef.current.style.transform = `translateY(-${offset}px)`;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+  // -------------------------------------
+
   const linkClass = ({ isActive }) =>
     isActive ? "text-indigo-400 font-semibold" : "hover:text-indigo-300";
 
@@ -33,7 +51,31 @@ function App() {
     }`;
 
   return (
-    <div className="relative isolate flex flex-col min-h-dvh bg-gray-50 text-gray-800 dark:bg-gray-800 dark:text-gray-100 before:content-[''] before:absolute before:inset-0 before:-z-10 before:bg-[url('./assets/background-light.jpg')] dark:before:bg-[url('./assets/background-night.jpg')] before:bg-cover before:bg-center before:bg-no-repeat before:opacity-100">
+    <div className="relative isolate flex flex-col min-h-dvh bg-gray-50 text-gray-800 dark:bg-gray-800 dark:text-gray-100">
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+          ref={bgRef}
+          className="h-full w-full scale-125 will-change-transform"
+        >
+          {isDark ? (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="h-full w-full object-cover"
+            >
+              <source src={bgVideo} type="video/mp4" />
+            </video>
+          ) : (
+            <img
+              src={bgLight}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+          )}
+        </div>
+      </div>
       <header className="sticky top-0 z-50 flex gap-4 place-content-between p-2 border-b-1 border-b-blue-500/30  bg-gray-100 lg:bg-gray-100/70 dark:bg-gray-800 dark:lg:bg-gray-800/70 backdrop-blur-xs">
         <span>Rafael Oliveira</span>
         <nav className="hidden lg:flex">
