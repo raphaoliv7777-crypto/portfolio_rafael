@@ -1,3 +1,6 @@
+import projects from "../data/projects";
+import ProjectCard from "../components/ProjectCard";
+
 export default function Projects() {
   return (
     <div className="">
@@ -32,53 +35,11 @@ export default function Projects() {
           </div>
         </section>
         <section>
-          /*aqui vão ficar os projetos na vertical*/
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </section>
         </section>
       </div>
     </div>
