@@ -33,6 +33,7 @@ function App() {
           <Route path="/" element={<Projects />} />
           <Route path="/stacks" element={<Stacks />} />
           <Route path="/sobre" element={<About />} />
+          <Route path="*" element={<Projects />} />
         </Routes>
       </main>
       <footer>todos os direitos reservados</footer>
