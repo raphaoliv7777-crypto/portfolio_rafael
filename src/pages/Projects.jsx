@@ -1,3 +1,7 @@
+import projects from "../data/projects";
+import ProjectCard from "../components/ProjectCard";
+import FeaturedCarousel from "../components/FeaturedCarousel";
+
 export default function Projects() {
   return (
     <div className="">
@@ -11,7 +15,7 @@ export default function Projects() {
             desenvolvimento
           </p>
         </div>
-        <div>/*aqui vão ficar os cards carrosel*/ teste</div>
+        <FeaturedCarousel projects={projects} />
       </section>
       <div className="p-4 flex-1 flex flex-col gap-4">
         <section className="flex flex-col gap-2">
@@ -32,53 +36,11 @@ export default function Projects() {
           </div>
         </section>
         <section>
-          /*aqui vão ficar os projetos na vertical*/
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
-          teste
-          <br />
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </section>
         </section>
       </div>
     </div>
