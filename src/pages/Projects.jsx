@@ -1,5 +1,6 @@
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
+import FeaturedCarousel from "../components/FeaturedCarousel";
 
 export default function Projects() {
   return (
@@ -14,7 +15,7 @@ export default function Projects() {
             desenvolvimento
           </p>
         </div>
-        <div>/*aqui vão ficar os cards carrosel*/ teste</div>
+        <FeaturedCarousel projects={projects} />
       </section>
       <div className="p-4 flex-1 flex flex-col gap-4">
         <section className="flex flex-col gap-2">

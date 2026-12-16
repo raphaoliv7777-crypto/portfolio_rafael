@@ -41,6 +41,7 @@ export default function ParallaxBackground({ isDark }) {
           />
         )}
       </div>
+      <div className="absolute inset-0 bg-linear-to-b from-gray-300/25 via-gray-300/45 to-gray-700/50 dark:from-black/20 dark:via-black/55 dark:to-black/90" />
     </div>
   );
 }
