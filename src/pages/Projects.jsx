@@ -60,7 +60,7 @@ export default function Projects() {
           </div>
         </section>
         <section>
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

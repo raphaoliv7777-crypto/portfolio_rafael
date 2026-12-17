@@ -3,15 +3,17 @@ import { stackColors, defaultBadge } from "../constants/stackColors";
 
 export default function ProjectCard({ project }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/75 backdrop-blur-sm shadow-sm">
-      <img
-        src={project.imagem}
-        alt={project.titulo}
-        className="h-44 w-full object-cover"
-      />
+    <article className="flex h-full flex-col sm:flex-row sm:items-center gap-4 overflow-hidden rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/75 backdrop-blur-sm shadow-sm p-3 sm:p-4">
+      <div className="flex h-32 w-full sm:size-32 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-sky-100 to-gray-100 dark:from-sky-900/40 dark:to-gray-900/75 p-4">
+        <img
+          src={project.imagem}
+          alt={project.titulo}
+          className="size-20 object-contain"
+        />
+      </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+      <div className="flex flex-1 min-w-0 flex-col gap-2">
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
           {project.titulo}
         </h2>
 
@@ -20,7 +22,7 @@ export default function ProjectCard({ project }) {
         </p>
 
         {/* Badges coloridas */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {project.stacks.map((stack) => (
             <span
               key={stack}
@@ -34,7 +36,7 @@ export default function ProjectCard({ project }) {
         </div>
 
         {/* Links */}
-        <div className="flex gap-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+        <div className="flex gap-3 pt-1.5 border-t border-gray-200 dark:border-gray-700">
           {project.links.github && (
             <a
               href={project.links.github}
