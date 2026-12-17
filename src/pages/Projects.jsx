@@ -1,8 +1,19 @@
+import { useState } from "react";
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedCarousel from "../components/FeaturedCarousel";
 
 export default function Projects() {
+  const [search, setSearch] = useState("");
+  const filteredProjects = projects.filter((project) => {
+    const term = search.toLowerCase();
+
+    return (
+      project.titulo.toLowerCase().includes(term) ||
+      project.descricao.toLowerCase().includes(term) ||
+      project.stacks.some((stack) => stack.toLowerCase().includes(term))
+    );
+  });
   return (
     <div className="">
       <section>
@@ -22,7 +33,10 @@ export default function Projects() {
           <input
             className="bg-gray-50 dark:bg-gray-800 border-1 border-gray-200 dark:border-gray-600 rounded-full px-4 py-1"
             type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
+          <p>{search}</p>
           <div className="flex gap-4">
             <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
               backend
@@ -37,7 +51,7 @@ export default function Projects() {
         </section>
         <section>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
+            {filteredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
           </section>
