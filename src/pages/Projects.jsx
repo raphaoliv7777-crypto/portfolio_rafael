@@ -2,17 +2,22 @@ import { useState } from "react";
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedCarousel from "../components/FeaturedCarousel";
+const categories = ["todos", "backend", "frontend", "sql"];
 
 export default function Projects() {
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("todos");
   const filteredProjects = projects.filter((project) => {
-    const term = search.toLowerCase();
+    const matchesCategory =
+      category === "todos" || project.categoria === category;
 
-    return (
+    const term = search.toLowerCase();
+    const matchesSearch =
       project.titulo.toLowerCase().includes(term) ||
       project.descricao.toLowerCase().includes(term) ||
-      project.stacks.some((stack) => stack.toLowerCase().includes(term))
-    );
+      project.stacks.some((stack) => stack.toLowerCase().includes(term));
+
+    return matchesCategory && matchesSearch;
   });
   return (
     <div className="">
@@ -37,16 +42,21 @@ export default function Projects() {
             onChange={(e) => setSearch(e.target.value)}
           />
           <p>{search}</p>
-          <div className="flex gap-4">
-            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
-              backend
-            </button>
-            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
-              frontend
-            </button>
-            <button className="bg-gray-100 dark:bg-gray-700 border-1 border-gray-300 dark:border-gray-600 rounded-full px-4 py-1 cursor-pointer">
-              sql
-            </button>
+          <div className="flex flex-wrap gap-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategory(cat)}
+                className={`rounded-full px-4 py-1 border capitalize cursor-pointer transition-colors ${
+                  category === cat
+                    ? "bg-indigo-600 text-white border-indigo-600"
+                    : "bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </section>
         <section>
