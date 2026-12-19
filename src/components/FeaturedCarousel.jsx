@@ -7,8 +7,11 @@ export default function FeaturedCarousel({ projects }) {
   const featured = projects.filter((p) => p.destaque);
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
+    loop: true,
+    align: "center",
+    breakpoints: {
+      "(min-width: 768px)": { align: "start" },
+    },
   });
 
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -43,7 +46,10 @@ export default function FeaturedCarousel({ projects }) {
       {/* Cabeçalho: título à esquerda + setinhas à direita */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Star size={20} className="text-amber-400 fill-amber-400" />
+          <Star
+            size={20}
+            className="text-sky-500 fill-sky-500 dark:text-sky-400 dark:fill-sky-400"
+          />
           <h2 className="text-xl font-semibold">Em Destaque</h2>
         </div>
 
@@ -69,15 +75,15 @@ export default function FeaturedCarousel({ projects }) {
         </div>
       </div>
 
-      {/* Slides inteiros (sem cortar pela metade) */}
-      <div className="overflow-hidden" ref={emblaRef}>
-        <div className="flex gap-4">
+      {/* Carrossel infinito com preview dos cards laterais no mobile */}
+      <div className="overflow-hidden -mx-4 md:mx-0" ref={emblaRef}>
+        <div className="flex -ml-4">
           {featured.map((project) => (
             <div
               key={project.id}
-              className="min-w-0 flex-[0_0_100%] md:flex-[0_0_calc(50%-0.5rem)]"
+              className="min-w-0 pl-4 flex-[0_0_70%] md:flex-[0_0_50%]"
             >
-              <ProjectCard project={project} />
+              <ProjectCard project={project} hideImageBoxOnMobile />
             </div>
           ))}
         </div>

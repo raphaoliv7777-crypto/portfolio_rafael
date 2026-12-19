@@ -1,8 +1,15 @@
 import { useState } from "react";
+import { LayoutGrid, Server, Monitor, Database } from "lucide-react";
 import projects from "../data/projects";
 import ProjectCard from "../components/ProjectCard";
 import FeaturedCarousel from "../components/FeaturedCarousel";
-const categories = ["todos", "backend", "frontend", "sql"];
+
+const categories = [
+  { id: "todos", label: "todos", icon: LayoutGrid },
+  { id: "backend", label: "backend", icon: Server },
+  { id: "frontend", label: "frontend", icon: Monitor },
+  { id: "sql", label: "sql", icon: Database },
+];
 
 export default function Projects() {
   const [search, setSearch] = useState("");
@@ -33,7 +40,7 @@ export default function Projects() {
         </div>
         <FeaturedCarousel projects={projects} />
       </section>
-      <div className="p-4 flex-1 flex flex-col gap-4">
+      <div className="flex-1 flex flex-col gap-4">
         <section className="flex flex-col gap-2">
           <input
             className="bg-gray-50 dark:bg-gray-800 border-1 border-gray-200 dark:border-gray-600 rounded-full px-4 py-1"
@@ -43,24 +50,25 @@ export default function Projects() {
           />
           <p>{search}</p>
           <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
+            {categories.map(({ id, label, icon: Icon }) => (
               <button
-                key={cat}
+                key={id}
                 type="button"
-                onClick={() => setCategory(cat)}
-                className={`rounded-full px-4 py-1 border capitalize cursor-pointer transition-colors ${
-                  category === cat
-                    ? "bg-indigo-600 text-white border-indigo-600"
-                    : "bg-gray-100 dark:bg-gray-700 border-gray-300 dark:border-gray-600"
+                onClick={() => setCategory(id)}
+                className={`flex items-center gap-1.5 rounded-full px-4 py-1 border capitalize cursor-pointer transition-colors bg-gray-100 dark:bg-gray-800 ${
+                  category === id
+                    ? "border-sky-500 ring-1 ring-sky-500 text-sky-600 dark:text-sky-400 font-medium"
+                    : "border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
                 }`}
               >
-                {cat}
+                <Icon size={15} />
+                <span>{label}</span>
               </button>
             ))}
           </div>
         </section>
         <section>
-          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
