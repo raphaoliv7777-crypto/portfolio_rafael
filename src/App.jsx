@@ -5,6 +5,7 @@ import Stacks from "./pages/Stacks";
 import About from "./pages/About";
 import ParallaxBackground from "./components/ParallaxBackground";
 import Header from "./components/Header";
+import Footer from "./components/Footer";
 import MobileNav from "./components/MobileNav";
 
 function App() {
@@ -36,7 +37,7 @@ function App() {
           <Route path="*" element={<Projects />} />
         </Routes>
       </main>
-      <footer>todos os direitos reservados</footer>
+      <Footer />
       <MobileNav />
     </div>
   );
