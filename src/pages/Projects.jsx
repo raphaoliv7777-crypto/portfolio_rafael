@@ -45,10 +45,11 @@ export default function Projects() {
           <input
             className="bg-gray-50 dark:bg-gray-800 border-1 border-gray-200 dark:border-gray-600 rounded-full px-4 py-1"
             type="text"
+            placeholder="Buscar Projetos"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
-          <p>{search}</p>
+
           <div className="flex flex-wrap gap-2">
             {categories.map(({ id, label, icon: Icon }) => (
               <button
@@ -67,12 +68,11 @@ export default function Projects() {
             ))}
           </div>
         </section>
-        <section>
-          <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </section>
+
+        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {filteredProjects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
         </section>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { socialLinks } from "../constants/socialLinks";
 
 export default function About() {
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-6">
+    <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3">
         <h1 className="text-4xl font-bold text-indigo-800 dark:text-indigo-300">
           Quem sou eu
