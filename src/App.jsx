@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Projects from "./pages/Projects";
 import Stacks from "./pages/Stacks";
 import About from "./pages/About";
+import ProjectDetail from "./pages/ProjectDetail";
 import ParallaxBackground from "./components/ParallaxBackground";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -34,8 +35,8 @@ function App() {
           <Route path="/" element={<Projects />} />
           <Route path="/stacks" element={<Stacks />} />
           <Route path="/sobre" element={<About />} />
-          <Route path="*" element={<Projects />} />
           <Route path="/projetos/:slug" element={<ProjectDetail />} />
+          <Route path="*" element={<Projects />} />
         </Routes>
       </main>
       <Footer />
