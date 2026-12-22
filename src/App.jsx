@@ -35,6 +35,7 @@ function App() {
           <Route path="/stacks" element={<Stacks />} />
           <Route path="/sobre" element={<About />} />
           <Route path="*" element={<Projects />} />
+          <Route path="/projetos/:slug" element={<ProjectDetail />} />
         </Routes>
       </main>
       <Footer />
