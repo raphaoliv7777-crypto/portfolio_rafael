@@ -69,11 +69,29 @@ export default function Projects() {
           </div>
         </section>
 
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </section>
+        {filteredProjects.length > 0 ? (
+          <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </section>
+        ) : (
+          <section className="flex flex-col items-center gap-3 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/75 backdrop-blur-sm p-8 text-center">
+            <p className="text-gray-600 dark:text-gray-300">
+              Nenhum resultado encontrado.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setCategory("todos");
+              }}
+              className="rounded-full border border-sky-500 px-4 py-1 text-sm font-medium text-sky-600 dark:text-sky-400 hover:bg-sky-500/10 cursor-pointer transition-colors"
+            >
+              Limpar filtros
+            </button>
+          </section>
+        )}
       </div>
     </div>
   );
