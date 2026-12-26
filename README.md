@@ -1,16 +1,21 @@
-# React + Vite
+# Portfólio — Rafael Oliveira
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> 🚧 **Projeto em andamento**
 
-Currently, two official plugins are available:
+Este repositório é um projeto pessoal para a criação do meu portfólio web, desenvolvido para apresentar meus projetos, stacks e um pouco sobre mim.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tecnologias utilizadas
 
-## React Compiler
+- **React** + **Vite**
+- **Tailwind CSS v4**
+- **React Router**
+- **Lucide React**
+- **Embla Carousel**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## O que já foi implementado
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Navegação entre páginas (**Projetos**, **Stacks**, **Sobre Mim** e página de detalhes de cada projeto)
+- Modo claro e modo noturno (com vídeo e efeito parallax no fundo escuro)
+- Carrossel infinito de projetos em destaque
+- Busca em tempo real e filtro por categoria
+- Layout responsivo com barra de navegação inferior para mobile
