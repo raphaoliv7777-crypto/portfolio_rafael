@@ -3,6 +3,8 @@ import headphonesIcon from "../assets/Headphones_icon_b2b53f86.webp";
 import megaphoneIcon from "../assets/Megaphone_vector_icon_37f7d179.webp";
 import rocketIcon from "../assets/Rocket_vector_icon_design_50f6cd1b.webp";
 import keyIcon from "../assets/Key_icon_vector_design_dd3a7d8b.webp";
+import captura1 from "../assets/Captura1.png";
+import captura2 from "../assets/Captura2.png";
 
 const projects = [
   {
@@ -24,8 +26,26 @@ const projects = [
         titulo: "Sobre o projeto",
         icone: "info",
         ativo: true,
+        mostrarImagem: true,
+        imagem: captura1,
         conteudo:
           "O dataView foi criado para centralizar métricas e relatórios em uma interface simples, facilitando a análise de dados sem depender de planilhas manuais.",
+      },
+      {
+        titulo: "Engenharia de requisitos",
+        icone: "file-text",
+        ativo: true,
+        mostrarPdf: true,
+        pdf: "#",
+        conteudo:
+          "Levantamento de requisitos funcionais e não funcionais, definição de indicadores prioritários e modelagem das consultas para os painéis.",
+      },
+      {
+        titulo: "Uso de IA",
+        icone: "sparkles",
+        ativo: true,
+        conteudo:
+          "Utilizei IA como apoio na revisão de queries SQL, geração de dados fictícios para testes e sugestões de organização dos componentes.",
       },
       {
         titulo: "O que eu aprendi",
@@ -33,12 +53,6 @@ const projects = [
         ativo: true,
         conteudo:
           "Aprendi a estruturar consultas SQL mais rápidas, organizar componentes reutilizáveis em React e apresentar dados de forma responsiva.",
-      },
-      {
-        titulo: "Desafios técnicos",
-        icone: "wrench",
-        ativo: false,
-        conteudo: "",
       },
     ],
   },
@@ -61,8 +75,26 @@ const projects = [
         titulo: "Sobre o projeto",
         icone: "info",
         ativo: true,
+        mostrarImagem: true,
+        imagem: captura2,
         conteudo:
           "O GameHub reúne títulos em um catálogo navegável com busca instantânea e filtros combinados para encontrar jogos rapidamente.",
+      },
+      {
+        titulo: "Engenharia de requisitos",
+        icone: "file-text",
+        ativo: true,
+        mostrarPdf: true,
+        pdf: "#",
+        conteudo:
+          "Mapeamento da jornada de busca do usuário, regras de filtragem por gênero e critérios de usabilidade para mobile e desktop.",
+      },
+      {
+        titulo: "Uso de IA",
+        icone: "sparkles",
+        ativo: true,
+        conteudo:
+          "A IA ajudou a estruturar textos de exemplo do catálogo e a revisar boas práticas de acessibilidade nos filtros e cards.",
       },
       {
         titulo: "O que eu aprendi",
@@ -70,13 +102,6 @@ const projects = [
         ativo: true,
         conteudo:
           "Pratiquei gerenciamento de estado para filtros combinados, rotas dinâmicas e criação de interfaces modernas com Tailwind CSS.",
-      },
-      {
-        titulo: "Desafios técnicos",
-        icone: "wrench",
-        ativo: true,
-        conteudo:
-          "Manter a busca e os filtros sincronizados sem perder fluidez na renderização da lista de cards.",
       },
     ],
   },
@@ -99,22 +124,33 @@ const projects = [
         titulo: "Sobre o projeto",
         icone: "info",
         ativo: true,
+        mostrarImagem: false,
+        imagem: null,
         conteudo:
           "O ShopEase simula o fluxo completo de uma loja virtual, conectando uma API REST ao banco relacional para gerenciar produtos e pedidos.",
+      },
+      {
+        titulo: "Engenharia de requisitos",
+        icone: "file-text",
+        ativo: true,
+        mostrarPdf: true,
+        pdf: "#",
+        conteudo:
+          "Especificação dos casos de uso de carrinho, baixa de estoque, regras de validação de pedidos e diagrama relacional do banco.",
+      },
+      {
+        titulo: "Uso de IA",
+        icone: "sparkles",
+        ativo: true,
+        conteudo:
+          "Usei IA para revisar validações de rotas, explorar cenários de erro na API e melhorar a clareza da documentação dos endpoints.",
       },
       {
         titulo: "O que eu aprendi",
         icone: "lightbulb",
         ativo: true,
         conteudo:
-          "Aprofundei o uso de rotas no Express, modelagem de tabelas no PostgreSQL e validação de dados nas requisições.",
-      },
-      {
-        titulo: "Desafios técnicos",
-        icone: "wrench",
-        ativo: true,
-        conteudo:
-          "Garantir consistência no controle de estoque ao registrar múltiplos itens em um mesmo pedido.",
+          "Aprofundei o uso de rotas no Express, modelagem de tabelas no PostgreSQL e consistência no controle de estoque por pedido.",
       },
     ],
   },
@@ -137,8 +173,25 @@ const projects = [
         titulo: "Sobre o projeto",
         icone: "info",
         ativo: true,
+        mostrarImagem: false,
+        imagem: null,
         conteudo:
           "O FitTrack permite registrar treinos diários, acompanhar metas semanais e manter o histórico salvo diretamente no navegador.",
+      },
+      {
+        titulo: "Engenharia de requisitos",
+        icone: "file-text",
+        ativo: true,
+        mostrarPdf: false,
+        pdf: "#",
+        conteudo:
+          "Definição das telas principais, fluxo de cadastro rápido de treinos e requisitos de funcionamento offline via LocalStorage.",
+      },
+      {
+        titulo: "Uso de IA",
+        icone: "sparkles",
+        ativo: false,
+        conteudo: "",
       },
       {
         titulo: "O que eu aprendi",
@@ -146,12 +199,6 @@ const projects = [
         ativo: true,
         conteudo:
           "Trabalhei com persistência no LocalStorage, formulários controlados em React e layout pensado primeiro para celular.",
-      },
-      {
-        titulo: "Desafios técnicos",
-        icone: "wrench",
-        ativo: false,
-        conteudo: "",
       },
     ],
   },
@@ -174,22 +221,33 @@ const projects = [
         titulo: "Sobre o projeto",
         icone: "info",
         ativo: true,
+        mostrarImagem: false,
+        imagem: null,
         conteudo:
           "O TaskFlow organiza tarefas por status em colunas, permitindo que cada usuário gerencie seu próprio fluxo de atividades.",
+      },
+      {
+        titulo: "Engenharia de requisitos",
+        icone: "file-text",
+        ativo: true,
+        mostrarPdf: true,
+        pdf: "#",
+        conteudo:
+          "Documentação das regras de autenticação, permissões por usuário e transições válidas entre colunas de status.",
+      },
+      {
+        titulo: "Uso de IA",
+        icone: "sparkles",
+        ativo: true,
+        conteudo:
+          "Apoio de IA na revisão de segurança da autenticação e na organização das consultas SQL de filtro por status.",
       },
       {
         titulo: "O que eu aprendi",
         icone: "lightbulb",
         ativo: true,
         conteudo:
-          "Aprendi a estruturar autenticação de usuários, endpoints REST claros e consultas SQL para filtrar tarefas por status.",
-      },
-      {
-        titulo: "Desafios técnicos",
-        icone: "wrench",
-        ativo: true,
-        conteudo:
-          "Separar permissões por usuário e manter as atualizações de status seguras e previsíveis na API.",
+          "Aprendi a estruturar autenticação de usuários, endpoints REST claros e manter atualizações de status previsíveis na API.",
       },
     ],
   },

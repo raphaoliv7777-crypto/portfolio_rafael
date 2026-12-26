@@ -2,9 +2,12 @@ import { useParams, Link } from "react-router-dom";
 import {
   ArrowLeft,
   ExternalLink,
+  FileDown,
+  FileText,
   FolderGit2,
   Info,
   Lightbulb,
+  Sparkles,
   Wrench,
 } from "lucide-react";
 import projects from "../data/projects";
@@ -12,6 +15,8 @@ import { stackColors, defaultBadge } from "../constants/stackColors";
 
 const sectionIcons = {
   info: Info,
+  "file-text": FileText,
+  sparkles: Sparkles,
   lightbulb: Lightbulb,
   wrench: Wrench,
 };
@@ -116,23 +121,52 @@ export default function ProjectDetail() {
         <div className="flex flex-col gap-4">
           {activeSections.map((section) => {
             const SectionIcon = sectionIcons[section.icone] || Info;
+            const hasImage = section.mostrarImagem && section.imagem;
+            const hasPdf = section.mostrarPdf && section.pdf;
+
             return (
               <section
                 key={section.titulo}
-                className="flex flex-col gap-2 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/75 backdrop-blur-sm shadow-sm p-5"
+                className="flex flex-col md:flex-row gap-5 items-start rounded-2xl border border-gray-200 dark:border-gray-700 bg-white/80 dark:bg-gray-900/75 backdrop-blur-sm shadow-sm p-5"
               >
-                <div className="flex items-center gap-2">
-                  <SectionIcon
-                    size={18}
-                    className="text-sky-500 dark:text-sky-400"
-                  />
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                    {section.titulo}
-                  </h2>
+                <div className="flex flex-1 flex-col gap-3">
+                  <div className="flex items-center gap-2">
+                    <SectionIcon
+                      size={18}
+                      className="text-sky-500 dark:text-sky-400"
+                    />
+                    <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                      {section.titulo}
+                    </h2>
+                  </div>
+
+                  <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
+                    {section.conteudo}
+                  </p>
+
+                  {hasPdf && (
+                    <div className="pt-1">
+                      <a
+                        href={section.pdf}
+                        download={section.pdf !== "#" ? true : undefined}
+                        target={section.pdf === "#" ? undefined : "_blank"}
+                        rel={section.pdf === "#" ? undefined : "noreferrer"}
+                        className="inline-flex items-center gap-2 rounded-full border border-sky-500 bg-sky-500/10 px-4 py-1.5 text-sm font-medium text-sky-700 dark:text-sky-300 hover:bg-sky-500 hover:text-white transition-colors"
+                      >
+                        <FileDown size={16} />
+                        Baixar PDF
+                      </a>
+                    </div>
+                  )}
                 </div>
-                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-                  {section.conteudo}
-                </p>
+
+                {hasImage && (
+                  <img
+                    src={section.imagem}
+                    alt={`Imagem de ${project.titulo}`}
+                    className="w-full md:w-64 shrink-0 rounded-xl border border-gray-200 dark:border-gray-700 object-cover"
+                  />
+                )}
               </section>
             );
           })}
